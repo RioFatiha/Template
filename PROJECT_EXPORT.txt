@@ -1,0 +1,235 @@
+===========================================
+HOPE FOUNDATION WEBSITE - COMPLETE PROJECT
+===========================================
+
+CARA SETUP DI VS CODE:
+======================
+
+LANGKAH 1: Buat folder baru
+--------------------------
+mkdir hope-foundation-website
+cd hope-foundation-website
+
+
+LANGKAH 2: Copy file-file dibawah ini
+--------------------------------------
+Buat file sesuai path yang disebutkan dan copy isinya.
+
+
+===========================================
+FILE 1: package.json
+===========================================
+{
+  "name": "hope-foundation-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "latest",
+    "@radix-ui/react-checkbox": "latest",
+    "@radix-ui/react-label": "latest",
+    "@radix-ui/react-progress": "latest",
+    "@radix-ui/react-radio-group": "latest",
+    "@radix-ui/react-slot": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "tailwind-merge": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5",
+    "tailwindcss": "^4.1.0",
+    "autoprefixer": "latest",
+    "postcss": "latest"
+  }
+}
+
+
+===========================================
+FILE 2: vite.config.ts
+===========================================
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import path from 'path'
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+})
+
+
+===========================================
+FILE 3: tsconfig.json
+===========================================
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
+
+
+===========================================
+FILE 4: tsconfig.node.json
+===========================================
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+
+===========================================
+FILE 5: postcss.config.mjs
+===========================================
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+
+===========================================
+FILE 6: index.html
+===========================================
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/heart.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hope Foundation - Make a Difference</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+===========================================
+FILE 7: src/main.tsx
+===========================================
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './app/App'
+import './styles/index.css'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+
+
+===========================================
+FILE 8: src/styles/index.css
+===========================================
+@import "tailwindcss";
+@import "./globals.css";
+@import "./default_theme.css";
+
+
+===========================================
+FILE 9: src/styles/globals.css
+===========================================
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+===========================================
+FILE 10: src/styles/default_theme.css
+===========================================
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+  --color-primary: #16a34a;
+  --color-primary-foreground: #f0fdf4;
+  --color-secondary: #f4f4f5;
+  --color-secondary-foreground: #18181b;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+  --color-accent: #f4f4f5;
+  --color-accent-foreground: #18181b;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+  --color-border: #e4e4e7;
+  --color-input: #e4e4e7;
+  --color-ring: #16a34a;
+  --radius: 0.5rem;
+}
+
+
+CATATAN PENTING:
+================
+File berikutnya adalah KOMPONEN REACT. Karena terlalu panjang untuk satu file,
+saya sudah siapkan file tar.gz yang bisa Anda download.
+
+File yang perlu dibuat di folder src/app/components/:
+- Header.tsx
+- Hero.tsx
+- DonationForm.tsx
+- Statistics.tsx
+- About.tsx
+- Contact.tsx
+- Footer.tsx
+- HeartLogo.tsx
+- figma/ImageWithFallback.tsx
+- ui/button.tsx (dan 40+ komponen UI lainnya)
+
+CARA TERCEPAT:
+==============
+Download file: hope-foundation-website.tar.gz
+Extract: tar -xzf hope-foundation-website.tar.gz
+Install: pnpm install
+Run: pnpm dev
+
+Atau hubungi saya untuk mendapatkan repository GitHub!
